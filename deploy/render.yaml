@@ -1,0 +1,29 @@
+# Render.com deployment configuration
+services:
+  # API Service
+  - type: web
+    name: datadoctor-api
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python start_server.py
+    envVars:
+      - key: MASTER_API_KEY
+        generateValue: true
+      - key: REQUIRE_API_KEY
+        value: false
+      - key: RATE_LIMIT_ENABLED
+        value: false
+      - key: PYTHON_VERSION
+        value: 3.10.0
+    healthCheckPath: /health
+
+  # Static site for pitch
+  - type: web
+    name: datadoctor-pitch
+    env: static
+    buildCommand: echo "No build needed"
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /
+        destination: /pitch_website.html

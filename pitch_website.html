@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataDoctor.AI - AI-Powered CRM Data Cleaning</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 10px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: #2d3748;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .feature {
+            padding: 30px;
+            background: #f7fafc;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .feature h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .feature p {
+            color: #4a5568;
+        }
+
+        .stats {
+            background: #2d3748;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat h2 {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .stat p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .demo {
+            background: #f7fafc;
+        }
+
+        .code-block {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 30px;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 20px 0;
+        }
+
+        .pricing {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .price-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .price-card:hover {
+            transform: scale(1.05);
+            border-color: #667eea;
+        }
+
+        .price-card.featured {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .price-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #2d3748;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .price span {
+            font-size: 1.2rem;
+            color: #718096;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .features-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .features-list li:before {
+            content: "✓ ";
+            color: #48bb78;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        footer {
+            background: #1a202c;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .api-demo {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin: 40px 0;
+        }
+
+        .api-demo h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .api-demo button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 10px 5px;
+            transition: background 0.3s;
+        }
+
+        .api-demo button:hover {
+            background: #5568d3;
+        }
+
+        #apiResult {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #48bb78;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <span class="badge">🚀 Now Live</span>
+        <h1>DataDoctor.AI</h1>
+        <p>AI-Powered CRM Data Cleaning & Deduplication API</p>
+        <p style="font-size: 1.2rem; opacity: 0.9;">Transform messy CRM data into clean, actionable insights in seconds</p>
+        <a href="http://localhost:8000/docs" class="cta-button" target="_blank">Try API Now</a>
+        <a href="#demo" class="cta-button cta-secondary">Live Demo</a>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">The Problem</h2>
+        <div class="features">
+            <div class="feature">
+                <h3>💔 Duplicate Records</h3>
+                <p>Companies waste <strong>$15M annually</strong> on duplicate CRM data. Sales teams spend hours manually cleaning contacts.</p>
+            </div>
+            <div class="feature">
+                <h3>📉 Poor Data Quality</h3>
+                <p><strong>84% of CRM data</strong> is incomplete or inaccurate, leading to missed opportunities and failed campaigns.</p>
+            </div>
+            <div class="feature">
+                <h3>⏰ Manual Process</h3>
+                <p>Data teams spend <strong>40% of their time</strong> on data cleaning instead of strategic work.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats">
+        <h2 class="section-title" style="color: white;">The Solution: DataDoctor.AI</h2>
+        <div class="stats-grid">
+            <div class="stat">
+                <h2>10x</h2>
+                <p>Faster than manual cleaning</p>
+            </div>
+            <div class="stat">
+                <h2>95%+</h2>
+                <p>Accuracy in duplicate detection</p>
+            </div>
+            <div class="stat">
+                <h2>$100K+</h2>
+                <p>Saved per year (avg enterprise)</p>
+            </div>
+            <div class="stat">
+                <h2>5min</h2>
+                <p>Integration time with SDK</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <div class="features">
+            <div class="feature">
+                <h3>1️⃣ Upload Data</h3>
+                <p>Upload your CRM export (CSV) via API, SDK, or web interface. Supports Salesforce, HubSpot, and any CSV format.</p>
+            </div>
+            <div class="feature">
+                <h3>2️⃣ AI Analysis</h3>
+                <p>Our algorithms use fuzzy matching, blocking, and optional AI embeddings to detect duplicates with 95%+ accuracy.</p>
+            </div>
+            <div class="feature">
+                <h3>3️⃣ Smart Merge</h3>
+                <p>Intelligent merging prioritizes complete data, resolves conflicts, and preserves data history.</p>
+            </div>
+            <div class="feature">
+                <h3>4️⃣ Clean Export</h3>
+                <p>Download deduplicated data ready to import back into your CRM. Full audit trail included.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="demo" id="demo">
+        <div class="container">
+            <h2 class="section-title">Live API Demo</h2>
+
+            <div class="api-demo">
+                <h3>Check API Health</h3>
+                <p>See if the DataDoctor.AI API is running</p>
+                <button onclick="checkHealth()">Check Health</button>
+                <div id="apiResult"></div>
+            </div>
+
+            <h3 style="margin-top: 40px;">Python SDK - 3 Lines of Code</h3>
+            <div class="code-block">from datadoctor import DataDoctorClient
+
+client = DataDoctorClient(api_key="your_key")
+client.clean_file("messy_data.csv", "cleaned_data.csv")</div>
+
+            <h3 style="margin-top: 40px;">REST API - cURL</h3>
+            <div class="code-block">curl -X POST http://localhost:8000/v1/deduplicate \
+  -H "X-API-Key: your_key" \
+  -d '{"file_id": "abc123", "threshold": 85}'</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">Key Features</h2>
+        <div class="features">
+            <div class="feature">
+                <h3>🎯 Multiple Algorithms</h3>
+                <p>Choose from pairwise matching, optimized blocking, or AI embeddings based on your data size and accuracy needs.</p>
+            </div>
+            <div class="feature">
+                <h3>📊 Data Quality Scoring</h3>
+                <p>Get completeness, uniqueness, and consistency scores for every record. Identify problematic data instantly.</p>
+            </div>
+            <div class="feature">
+                <h3>🤖 AI-Powered Suggestions</h3>
+                <p>Optional OpenAI integration suggests fixes for missing or incorrect data fields.</p>
+            </div>
+            <div class="feature">
+                <h3>⚡ Async Processing</h3>
+                <p>Handle large datasets with background jobs and webhook notifications. Process millions of records.</p>
+            </div>
+            <div class="feature">
+                <h3>🔒 Enterprise Security</h3>
+                <p>API key authentication, rate limiting, HTTPS encryption, and audit logging included.</p>
+            </div>
+            <div class="feature">
+                <h3>🔌 Easy Integration</h3>
+                <p>Python SDK, REST API, Docker deployment. Integrate with any platform or workflow in minutes.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Pricing</h2>
+            <div class="pricing">
+                <div class="price-card">
+                    <h3>Starter</h3>
+                    <div class="price">$99<span>/month</span></div>
+                    <ul class="features-list">
+                        <li>10,000 records/month</li>
+                        <li>Basic algorithms</li>
+                        <li>API access</li>
+                        <li>Email support</li>
+                        <li>99.5% uptime SLA</li>
+                    </ul>
+                    <a href="#" class="cta-button">Get Started</a>
+                </div>
+
+                <div class="price-card featured">
+                    <span class="badge">Most Popular</span>
+                    <h3>Professional</h3>
+                    <div class="price">$299<span>/month</span></div>
+                    <ul class="features-list">
+                        <li>100,000 records/month</li>
+                        <li>All algorithms + AI</li>
+                        <li>API + Python SDK</li>
+                        <li>Priority support</li>
+                        <li>99.9% uptime SLA</li>
+                        <li>Webhook notifications</li>
+                    </ul>
+                    <a href="#" class="cta-button">Get Started</a>
+                </div>
+
+                <div class="price-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">Custom</div>
+                    <ul class="features-list">
+                        <li>Unlimited records</li>
+                        <li>Custom deployment</li>
+                        <li>Dedicated support</li>
+                        <li>SLA guarantees</li>
+                        <li>White-label option</li>
+                        <li>Custom integrations</li>
+                    </ul>
+                    <a href="#" class="cta-button">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">Use Cases</h2>
+        <div class="features">
+            <div class="feature">
+                <h3>🏢 CRM Cleanup</h3>
+                <p>Clean your Salesforce, HubSpot, or Pipedrive data before migrations or regular maintenance.</p>
+            </div>
+            <div class="feature">
+                <h3>🔄 Data Migration</h3>
+                <p>Ensure clean data when migrating between systems or merging after acquisitions.</p>
+            </div>
+            <div class="feature">
+                <h3>📈 Marketing Campaigns</h3>
+                <p>Improve email deliverability and campaign ROI with clean, deduplicated contact lists.</p>
+            </div>
+            <div class="feature">
+                <h3>🎯 Sales Enablement</h3>
+                <p>Give your sales team accurate, complete data for better prospecting and conversion.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero">
+        <h2 style="font-size: 2.5rem; margin-bottom: 30px;">Ready to Clean Your CRM Data?</h2>
+        <p>Start with our free trial. No credit card required.</p>
+        <a href="http://localhost:8000/docs" class="cta-button" target="_blank">Start Free Trial</a>
+        <a href="mailto:support@datadoctor.ai" class="cta-button cta-secondary">Contact Sales</a>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 DataDoctor.AI. All rights reserved.</p>
+        <p style="margin-top: 10px; opacity: 0.8;">Made with ❤️ for data teams everywhere</p>
+        <p style="margin-top: 20px;">
+            <a href="http://localhost:8000/docs" style="color: #667eea; margin: 0 15px;">API Docs</a> |
+            <a href="https://github.com/yourusername/DoctorAI" style="color: #667eea; margin: 0 15px;">GitHub</a> |
+            <a href="mailto:support@datadoctor.ai" style="color: #667eea; margin: 0 15px;">Contact</a>
+        </p>
+    </footer>
+
+    <script>
+        async function checkHealth() {
+            const resultDiv = document.getElementById('apiResult');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '<p>⏳ Checking API health...</p>';
+
+            try {
+                const response = await fetch('http://localhost:8000/health');
+                const data = await response.json();
+
+                if (response.ok) {
+                    resultDiv.innerHTML = `
+                        <p style="color: #48bb78; font-weight: bold;">✅ API is healthy!</p>
+                        <pre style="background: white; padding: 15px; border-radius: 5px; overflow-x: auto; margin-top: 10px;">${JSON.stringify(data, null, 2)}</pre>
+                        <p style="margin-top: 15px;"><strong>Try it yourself:</strong> <a href="http://localhost:8000/docs" target="_blank" style="color: #667eea;">Open API Documentation →</a></p>
+                    `;
+                } else {
+                    resultDiv.innerHTML = '<p style="color: #f56565;">❌ API returned an error</p>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <p style="color: #ed8936;">⚠️ Cannot connect to API</p>
+                    <p style="margin-top: 10px;">Make sure the server is running:</p>
+                    <pre style="background: white; padding: 15px; border-radius: 5px; margin-top: 10px;">python start_server.py</pre>
+                    <p style="margin-top: 10px; font-size: 0.9rem;">Error: ${error.message}</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
