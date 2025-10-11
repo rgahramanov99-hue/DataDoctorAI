@@ -1,0 +1,13 @@
+pandas>=1.3
+streamlit>=1.0
+python-dotenv
+openai
+rapidfuzz
+fuzzywuzzy
+python-Levenshtein
+fastapi
+uvicorn[standard]
+python-multipart
+requests
+annoy
+sentence-transformers

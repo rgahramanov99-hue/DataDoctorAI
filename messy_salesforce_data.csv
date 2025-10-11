@@ -3,3 +3,8 @@ John,Doe,johndoe@example.com,555-1234,Acme Inc.,Sales Rep
 Sarah,Lee,,555-5678,Globex,Marketing Manager
 Mike,Smith,mike.smith@example.com,,Initech,Engineer
 Ann,O'Neil,ann.oneil@example.com,555-8765,Stark Corp.,CEO
+Johnathan,Doe,johndoe@example.com,555-1234,Acme Incorporated,Senior Sales Rep
+Sara,Lee,sarah.lee@example.com,555-5678,Globex Corporation,Marketing Manager
+Michael,Smith,mike.smith@example.com,555-0123,Initech,Senior Engineer
+Ann,ONeil,ann.oneil@example.com,555-8765,Stark Corporation,Chief Executive Officer
+Jon,Do,johndoe@example.com,555-1234 ext 99,ACME Inc.,Sales Rep

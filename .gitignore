@@ -1,0 +1,28 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.env.*
+.venv/
+venv/
+*.sqlite3
+uploads/
+tmp_*/
+tmp_out*/
+
+# --- Tools ---
+.DS_Store
+Thumbs.db
+
+# --- VS Code ---
+.vscode/
+
+# --- Streamlit cache ---
+.streamlit/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- OS cruft ---
+~$*

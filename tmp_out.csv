@@ -1,0 +1,6 @@
+first_name,last_name,email,phone,company,title,_completeness,_uniqueness,_consistency,data_health_score,data_health_status,_ai_suggestion
+Johnathan,Doe,johndoe@example.com,555-1234 ext 99,Acme Incorporated,Senior Sales Rep,100,5,100,68,needs_fix,"{'suggested': {'name': 'Johnathan Doe'}, 'explanation': 'Merged first/last name into name.'}"
+Sarah,Lee,,555-5678,Globex,Marketing Manager,66,11,40,39,poor,"{'suggested': {'name': 'Sarah Lee'}, 'explanation': 'Merged first/last name into name.'}"
+Michael,Smith,mike.smith@example.com,555-0123,Initech,Senior Engineer,100,8,100,45,needs_fix,"{'suggested': {'name': 'Michael Smith'}, 'explanation': 'Merged first/last name into name.'}"
+Ann,O'Neil,ann.oneil@example.com,555-8765,Stark Corporation,Chief Executive Officer,100,5,100,68,needs_fix,"{'suggested': {'name': ""Ann O'Neil""}, 'explanation': 'Merged first/last name into name.'}"
+Sara,Lee,sarah.lee@example.com,555-5678,Globex Corporation,Marketing Manager,100,11,100,70,needs_fix,"{'suggested': {'name': 'Sara Lee'}, 'explanation': 'Merged first/last name into name.'}"
