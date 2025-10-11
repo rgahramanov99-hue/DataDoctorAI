@@ -112,8 +112,35 @@ class RateLimitResponse(BaseModel):
     hour_remaining: int
 
 
+class FeedbackRequest(BaseModel):
+    """Demo feedback submission model."""
+    name: str
+    email: str
+    company: Optional[str] = None
+    crm: Optional[str] = None
+    rating: int = Field(..., ge=1, le=5)
+    feedback: str
+    interested: bool = False
+
+
+class FeedbackResponse(BaseModel):
+    """Feedback response model."""
+    id: str
+    name: str
+    email: str
+    company: Optional[str]
+    crm: Optional[str]
+    rating: int
+    feedback: str
+    interested: bool
+    timestamp: str
+
+
 # In-memory job store (use database in production)
 JOBS: Dict[str, Dict[str, Any]] = {}
+
+# In-memory feedback store (use database in production)
+FEEDBACK_STORE: List[Dict[str, Any]] = []
 
 
 # Helper functions
@@ -508,6 +535,85 @@ async def create_api_key(
         name=request.name,
         created_at=datetime.utcnow().isoformat()
     )
+
+
+@app.post("/v1/feedback", response_model=FeedbackResponse, tags=["Feedback"])
+async def submit_feedback(request: FeedbackRequest):
+    """Submit demo feedback (public endpoint, no auth required)."""
+    feedback_id = f"fb_{uuid.uuid4().hex[:16]}"
+    timestamp = datetime.utcnow().isoformat()
+
+    feedback_data = {
+        "id": feedback_id,
+        "name": request.name,
+        "email": request.email,
+        "company": request.company,
+        "crm": request.crm,
+        "rating": request.rating,
+        "feedback": request.feedback,
+        "interested": request.interested,
+        "timestamp": timestamp
+    }
+
+    FEEDBACK_STORE.append(feedback_data)
+
+    return FeedbackResponse(**feedback_data)
+
+
+@app.get("/v1/feedback", response_model=List[FeedbackResponse], tags=["Feedback"])
+async def get_all_feedback(
+    api_key: str = Depends(get_api_key)
+):
+    """Get all feedback submissions (requires authentication).
+
+    Returns all feedback sorted by newest first.
+    """
+    # Sort by timestamp (newest first)
+    sorted_feedback = sorted(
+        FEEDBACK_STORE,
+        key=lambda x: x['timestamp'],
+        reverse=True
+    )
+
+    return [FeedbackResponse(**fb) for fb in sorted_feedback]
+
+
+@app.delete("/v1/feedback/{feedback_id}", tags=["Feedback"])
+async def delete_feedback(
+    feedback_id: str,
+    api_key: str = Depends(get_api_key)
+):
+    """Delete a specific feedback entry (requires authentication)."""
+    global FEEDBACK_STORE
+
+    # Only allow with master key
+    if api_key != settings.master_api_key:
+        raise HTTPException(status_code=403, detail="Admin access required")
+
+    initial_count = len(FEEDBACK_STORE)
+    FEEDBACK_STORE = [fb for fb in FEEDBACK_STORE if fb["id"] != feedback_id]
+
+    if len(FEEDBACK_STORE) == initial_count:
+        raise HTTPException(status_code=404, detail="Feedback not found")
+
+    return {"message": "Feedback deleted successfully", "id": feedback_id}
+
+
+@app.delete("/v1/feedback", tags=["Feedback"])
+async def clear_all_feedback(
+    api_key: str = Depends(get_api_key)
+):
+    """Clear all feedback (requires master API key)."""
+    global FEEDBACK_STORE
+
+    # Only allow with master key
+    if api_key != settings.master_api_key:
+        raise HTTPException(status_code=403, detail="Admin access required")
+
+    count = len(FEEDBACK_STORE)
+    FEEDBACK_STORE = []
+
+    return {"message": f"Cleared {count} feedback entries"}
 
 
 # Server startup function
