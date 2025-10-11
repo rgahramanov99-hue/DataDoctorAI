@@ -113,3 +113,65 @@ with open(output_csv, "w", newline="") as f:
         writer.writerow(row)
 
 print(f"✅ Done! Cleaned data saved to {output_csv}")
+
+from rapidfuzz import fuzz, process
+
+def find_duplicates(data, key="email", threshold=85):
+    """
+    Returns a list of indices of duplicates based on a similarity threshold
+    """
+    seen = {}
+    duplicates = []
+    for i, item in enumerate(data):
+        value = item.get(key, "").lower()
+        if not value:
+            continue
+        match = process.extractOne(value, seen.keys(), scorer=fuzz.token_sort_ratio)
+        if match and match[1] >= threshold:
+            duplicates.append((i, seen[match[0]]))  # (current_index, original_index)
+        else:
+            seen[value] = i
+    return duplicates
+def merge_records(data, duplicates):
+    """
+    Merge duplicates: keep non-empty fields from the first record
+    """
+    for dup_index, orig_index in duplicates:
+        for key in data[dup_index]:
+            if not data[orig_index].get(key) and data[dup_index].get(key):
+                data[orig_index][key] = data[dup_index][key]
+        data[dup_index]["_remove"] = True
+    return [d for d in data if not d.get("_remove")]
+
+def fill_missing_fields(row):
+    missing_keys = [k for k, v in row.items() if v in (None, "", "Unknown")]
+    if not missing_keys:
+        return row
+
+    prompt = f"""
+You are a data doctor. Fill in missing CRM fields if possible.
+Row: {json.dumps(row)}
+Only provide JSON with the missing fields filled if predictable.
+"""
+    response = model.generate_content(prompt)
+    text = response.text.strip().replace("```json", "").replace("```", "").strip()
+    try:
+        filled = json.loads(text)
+        row.update(filled)
+    except:
+        pass
+    return row
+
+# 1. Clean all rows with AI
+cleaned_data = [clean_row(row) for _, row in df.iterrows()]
+
+# 2. Detect duplicates
+dupes = find_duplicates(cleaned_data, key="email")
+cleaned_data = merge_records(cleaned_data, dupes)
+
+# 3. Fill missing fields with AI
+cleaned_data = [fill_missing_fields(row) for row in cleaned_data]
+
+# 4. Save final cleaned CSV
+pd.DataFrame(cleaned_data).to_csv("final_cleaned_salesforce.csv", index=False)
+print("✅ Done! Final cleaned CSV saved.")
