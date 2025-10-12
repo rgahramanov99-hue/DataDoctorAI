@@ -276,13 +276,24 @@ async def process_deduplication_job(
 # API Endpoints
 @app.get("/", tags=["General"])
 async def root():
-    """API root endpoint."""
+    """API root endpoint - redirects to pitch website."""
+    from fastapi.responses import FileResponse
+    import os
+
+    # Try to serve pitch_website.html from root directory
+    pitch_file = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "pitch_website.html")
+    if os.path.exists(pitch_file):
+        return FileResponse(pitch_file, media_type="text/html")
+
+    # Fallback to API info
     return {
         "service": "DataDoctor.AI API",
         "version": settings.api_version,
         "status": "operational",
         "docs": "/docs",
-        "redoc": "/redoc"
+        "redoc": "/redoc",
+        "pitch": "/pitch",
+        "demo": "/demo"
     }
 
 
@@ -614,6 +625,26 @@ async def clear_all_feedback(
     FEEDBACK_STORE = []
 
     return {"message": f"Cleared {count} feedback entries"}
+
+
+@app.get("/pitch", tags=["Website"])
+async def serve_pitch():
+    """Serve the pitch website."""
+    import os
+    pitch_file = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "pitch_website.html")
+    if os.path.exists(pitch_file):
+        return FileResponse(pitch_file, media_type="text/html")
+    raise HTTPException(status_code=404, detail="Pitch website not found")
+
+
+@app.get("/demo", tags=["Website"])
+async def serve_demo():
+    """Serve the demo app."""
+    import os
+    demo_file = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "demo_app.html")
+    if os.path.exists(demo_file):
+        return FileResponse(demo_file, media_type="text/html")
+    raise HTTPException(status_code=404, detail="Demo app not found")
 
 
 # Server startup function
